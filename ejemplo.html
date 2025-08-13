@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aventura Pixelada en Scratch - Requisitos y Guía</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <h1>Ejercicio Completo similar a Desafío de las olimpiadas</h1>
+  <h2>Nivel Secundario</h2>
+  <br><br>
+  <section>
+    <h2>Requisitos del Juego</h2>
+    <p>Para asegurar que tu <strong>" Juego llamado Aventura Pixelada"</strong> en Scratch sea un juego completo y
+      atractivo, hemos definido los siguientes requisitos esenciales. ¡Cumplirlos garantizará una experiencia de juego
+      rica y divertida! y<strong> acorde a los requisitos de la olimpiadas de programación 2025 </strong></p>
+
+    <h3>Elementos Clave del Juego</h3>
+    <ul>
+      <li><strong>Menú Inicial Completo:</strong>
+        <ul>
+          <li>Título del Juego: Un nombre pegadizo y representativo de tu aventura.</li>
+          <li>Índice/Opciones: Al menos un Botón "Jugar" para iniciar la partida. Puedes agregar un botón de
+            "Instrucciones" para que el usuario sepa como jugar.</li>
+          <li>Explicación Breve: Descripción concisa de la trama o el objetivo principal.</li>
+        </ul>
+      </li>
+      <li><strong>Objetos Variados (Sprites):</strong>
+        <ul>
+          <li>Mínimo 7 Objetos en Total (Jugador, Enemigos, Monedas, Plataformas, Puertas, etc.)</li>
+          <li>Al menos 3 Creados o Editados por ti usando el editor de disfraces.</li>
+        </ul>
+      </li>
+      <li><strong>Escenarios Dinámicos (Fondos):</strong>
+        <ul>
+          <li>Mínimo 4 escenarios diferentes, incluyendo Menú Principal, niveles, Game Over, y ¡Ganaste!.</li>
+        </ul>
+      </li>
+      <li><strong>Jugabilidad por Niveles:</strong> Al menos 3 niveles jugables con dificultad progresiva.</li>
+      <li><strong>Efectos de Sonido:</strong> Sonidos para saltos, recolección, daño, transiciones, y
+        música de fondo.</li>
+      <li><strong>Variables de Control de Juego:</strong> Puntuación, Vidas, Nivel.</li>
+      <li><strong>Uso de Extensiones Avanzadas:</strong> "cronometro" para controlar tiempo límite o
+        eventos.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Guía Paso a Paso: Crea tu "Aventura en Scratch"</h2>
+
+    <div class="step">
+      <h3>Paso 1: Crear el Proyecto</h3>
+      <ol>
+        <li>Accede a <a href="https://scratch.mit.edu" target="_blank" rel="noopener">Scratch</a>.</li>
+        <li>o bien usa Scracth Instalado en tu Computadora</li>
+        <li>Haz clic en “Crear” para iniciar un nuevo proyecto.</li>
+        <li>Elimina el sprite del gato predeterminado.</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3>Paso 2: Fondos (Escenarios)</h3>
+      <p>Los fondos establecen la atmósfera del juego. usa la opción de busqueda </p>
+      <ul>
+        <li>Menú Principal: Fondo acogedor (ej. “Blue Sky”).</li>
+        <li>Nivel 1 (Bosque): “Forest” o “Woods”.</li>
+        <li>Nivel 2 (Cueva): “Underground”.</li>
+        <li>Nivel 3 (Templo): “Castle”.</li>
+        <li>Game Over: Fondo con texto rojo.</li>
+        <li>¡Ganaste!: Fondo de celebración.</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>Paso 3: Crear Variables y Extensiones</h3>
+      <ul>
+        <li>Variables: Vidas, Puntuación, Nivel (mostrar en escenario).</li>
+        <li>Extensión: Añadir “Sensores” para usar cronometro.</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>Paso 4: Menú Inicial</h3>
+      <ol>
+        <li>Fondo del menú principal.</li>
+        <li>Crear sprite botón “Jugar” (diseñalo, usa el pincel y agrega texto).</li>
+        <li>Código para botón:
+          <pre class="scratch-code"><span class="scratch-eventos">al hacer clic en este objeto</span>
+<span class="scratch-control">enviar [Iniciar Juego ]</span>
+<span class="scratch-control">detener este programa</span></pre>
+        </li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3>Paso 5: Jugador</h3>
+      <ul>
+        <li>Agregar sprite jugador y nombrar “Jugador”.</li>
+        <li>Código para movimiento lateral:
+          <pre class="scratch-code"><span class="scratch-eventos">al presionar bandera verde</span>
+<span class="scratch-variables">ir a x: (-150) y: (-100)</span>
+<span class="scratch-variables">mostrar</span>
+<span class="scratch-variables">poner [Vidas ] a (3)</span>
+<span class="scratch-variables">poner [Puntuación ] a (0)</span>
+<span class="scratch-variables">poner [Nivel ] a (1)</span>
+<span class="scratch-control">esperar hasta que &lt;mensaje [Iniciar Juego ] recibido&gt;</span>
+<span class="scratch-control">por siempre</span>
+<span class="scratch-control">    si &lt;tecla [flecha derecha ] presionada?&gt; entonces</span>
+<span class="scratch-movimiento">        cambiar x por (5)</span>
+<span class="scratch-control">    fin</span>
+<span class="scratch-control">    si &lt;tecla [flecha izquierda ] presionada?&gt; entonces</span>
+<span class="scratch-movimiento">        cambiar x por (-5)</span>
+<span class="scratch-control">    fin</span>
+<span class="scratch-control">fin</span></pre>
+        </li>
+        <li>Código para salto simple:
+          <pre class="scratch-code"><span class="scratch-eventos">al presionar bandera verde</span>
+
+<span class="scratch-control">esperar hasta que &lt;mensaje [Iniciar Juego ] recibido&gt;</span>
+
+<span class="scratch-control">por siempre</span>
+<span class="scratch-control">    si &lt;tecla [espacio ] presionada?&gt; entonces</span>
+<span class="scratch-movimiento">        cambiar y por (50)</span>
+<span class="scratch-sonido">        iniciar sonido [salto ]</span>
+<span class="scratch-control">        esperar (0.1) segundos</span>
+<span class="scratch-movimiento">        cambiar y por (-50)</span>
+<span class="scratch-control">    fin</span>
+<span class="scratch-control">fin</span></pre>
+        </li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>Paso 6: Monedas (Coleccionables)</h3>
+      <ul>
+        <li>Agregar sprite “Moneda”.</li>
+        <li>Código para crear clones de monedas y detectar recolección:</li>
+        <pre class="scratch-code"><span class="scratch-eventos">al presionar bandera verde</span>
+<span class="scratch-variables">esconder</span>
+<span class="scratch-variables">ir a x: (0) y: (0)</span>
+
+<span class="scratch-control">esperar hasta que &lt;mensaje [Iniciar Juego ] recibido&gt;</span>
+
+<span class="scratch-control">repetir (10)</span>
+<span class="scratch-control">    crear clon de [yo mismo ]</span>
+<span class="scratch-control">    esperar (0.5) segundos</span>
+<span class="scratch-control">fin</span>
+
+<span class="scratch-eventos">al comenzar como clon</span>
+<span class="scratch-variables">mostrar</span>
+<span class="scratch-variables">ir a posición aleatoria</span>
+
+<span class="scratch-control">por siempre</span>
+<span class="scratch-control">    si &lt;¿tocando [Jugador ]?&gt; entonces</span>
+<span class="scratch-variables">        cambiar [Puntuación ] por (1)</span>
+<span class="scratch-sonido">         iniciar sonido [coin ]</span>
+<span class="scratch-control">        eliminar este clon</span>
+<span class="scratch-control">    fin</span>
+<span class="scratch-control">fin</span></pre>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>Paso 7: Enemigos</h3>
+      <ul>
+        <li>Agregar sprite “Murciélago” o similar.</li>
+        <li>Código para enemigos clonados y movimiento horizontal, daño al jugador:</li>
+        <pre class="scratch-code"><span class="scratch-eventos">al presionar bandera verde</span>
+<span class="scratch-variables">esconder</span>
+<span class="scratch-variables">ir a x: (0) y: (0)</span>
+
+<span class="scratch-control">esperar hasta que &lt;mensaje [Iniciar Juego ] recibido&gt;</span>
+
+<span class="scratch-control">repetir (3)</span>
+<span class="scratch-control">    crear clon de [yo mismo ]</span>
+<span class="scratch-control">    esperar (1) segundos</span>
+<span class="scratch-control">fin</span>
+
+<span class="scratch-eventos">al comenzar como clon</span>
+<span class="scratch-variables">ir a x: (240) y: (número aleatorio entre -50 y 100)</span>
+<span class="scratch-variables">mostrar</span>
+
+<span class="scratch-control">por siempre</span>
+<span class="scratch-movimiento">    cambiar x por (-4)</span>
+<span class="scratch-control">    si &lt;¿tocando borde?&gt; entonces</span>
+<span class="scratch-variables">        ir a x: (240) y: (número aleatorio entre -50 y 100)</span>
+<span class="scratch-control">    fin</span>
+
+<span class="scratch-control">    si &lt;¿tocando [Jugador ]?&gt; entonces</span>
+<span class="scratch-variables">        cambiar [Vidas ] por (-1)</span>
+<span class="scratch-sonido">         iniciar sonido [ouch ]</span>
+<span class="scratch-control">        esperar (1) segundos</span>
+<span class="scratch-control">        eliminar este clon</span>
+<span class="scratch-control">    fin</span>
+<span class="scratch-control">fin</span></pre>
+        </li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>Paso 8: Puerta / Portal para Pasar de Nivel</h3>
+      <ul>
+        <li>Agregar sprite “Puerta” al extremo derecho.</li>
+        <li>Código para detectar toque y avanzar niveles con cambio de fondo y sonidos:</li>
+        <pre class="scratch-code"><span class="scratch-eventos">al presionar bandera verde</span>
+<span class="scratch-variables">esconder</span>
+<span class="scratch-control">esperar hasta que &lt;mensaje [Iniciar Juego ] recibido&gt;</span>
+<span class="scratch-variables">mostrar</span>
+
+<span class="scratch-control">por siempre</span>
+<span class="scratch-control">    si &lt;¿tocando [Jugador ]?&gt; entonces</span>
+<span class="scratch-variables">        cambiar [Nivel ] por (1)</span>
+<span class="scratch-sonido">          iniciar sonido [victoria ]</span>
+
+<span class="scratch-control">        si &lt;[Nivel ] = (2)&gt; entonces</span>
+<span class="scratch-control">            cambiar fondo a [Cueva ]</span>
+<span class="scratch-control">            reiniciar cronometro</span>
+<span class="scratch-control">        fin</span>
+<span class="scratch-control">        si &lt;[Nivel ] = (3)&gt; entonces</span>
+<span class="scratch-control">            cambiar fondo a [Templo ]</span>
+<span class="scratch-control">            reiniciar cronometro</span>
+<span class="scratch-control">        fin</span>
+<span class="scratch-control">        si &lt;[Nivel ] &gt; (3)&gt; entonces</span>
+<span class="scratch-control">            cambiar fondo a [¡Ganaste! ]</span>
+<span class="scratch-control">            detener todo</span>
+<span class="scratch-control">        fin</span>
+
+<span class="scratch-control">        esperar (2) segundos</span>
+<span class="scratch-control">    fin</span>
+<span class="scratch-control">fin</span></pre>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>Paso 9: Game Over</h3>
+      <p>Script para mostrar pantalla de Game Over si vidas llegan a 0:</p>
+      <pre class="scratch-code"><span class="scratch-eventos">al presionar bandera verde</span>
+<span class="scratch-control">por siempre</span>
+<span class="scratch-control">    si &lt;[Vidas ] = (0)&gt; entonces</span>
+<span class="scratch-control">        cambiar fondo a [Game Over ]</span>
+<span class="scratch-control">        detener todo</span>
+<span class="scratch-control">    fin</span>
+<span class="scratch-control">fin</span></pre>
+    </div>
+
+    <div class="step">
+      <h3>Paso 10: Cronometro</h3>
+      <p>Script para límite de tiempo usando cronometro:</p>
+      <p>Tiempo límite por nivel
+        El jugador debe completar el nivel antes de que se acabe el tiempo.
+
+        Si el cronometro supera cierto valor (por ejemplo, 60 segundos), el juego termina y da el mensaje “Tiempo
+        agotado”.</p>
+      <pre class="scratch-code"><span class="scratch-eventos">al presionar bandera verde</span>
+<span class="scratch-variables">reiniciar cronometro</span>
+
+<span class="scratch-control">esperar hasta que &lt;mensaje [Iniciar Juego ] recibido&gt;</span>
+
+<span class="scratch-control">por siempre</span>
+<span class="scratch-control">    si &lt;[cronometro ] &gt; (60)&gt; entonces</span>
+<span class="scratch-control">        decir "¡Tiempo agotado!" por (2) segundos</span>
+<span class="scratch-control">        detener todo</span>
+<span class="scratch-control">    fin</span>
+<span class="scratch-control">fin</span></pre>
+    </div>
+
+    <div class="step">
+      <h3>Paso 11: Sonidos</h3>
+      <ul>
+        <li>Importar sonidos desde pestaña “Sonidos”.</li>
+        <li>Integrar en los scripts (ya incluido en los pasos anteriores).</li>
+        <li>Música de fondo en bucle:
+          <pre class="scratch-code"><span class="scratch-eventos">al presionar bandera verde</span>
+<span class="scratch-control">por siempre</span>
+<span class="scratch-sonido">iniciar sonido [fondo musical ]</span>
+<span class="scratch-control">fin</span></pre>
+        </li>
+      </ul>
+    </div>
+
+  </section>
+  <section>
+    <h2>Mejoras para tu "Aventura Pixelada"</h2>
+
+    <div class="step">
+      <h3>Salto Mejorado del Jugador</h3>
+      <p>Haz que el salto sea más suave, cambiando la posición vertical en pequeños pasos con esperas cortas para
+        simular un salto real.</p>
+      <pre class="scratch-code">
+<span class="scratch-eventos">al presionar bandera verde</span>
+<span class="scratch-control">esperar hasta que &lt;mensaje [Iniciar Juego ] recibido&gt;</span>
+<span class="scratch-control">por siempre</span>
+<span class="scratch-control">    si &lt;tecla [espacio ] presionada?&gt; entonces</span>
+<span class="scratch-control">        repetir (10)</span>
+<span class="scratch-movimiento">            cambiar y por (5)</span>
+<span class="scratch-control">            esperar (0.02) segundos</span>
+<span class="scratch-control">        fin</span>
+<span class="scratch-control">        repetir (10)</span>
+<span class="scratch-movimiento">            cambiar y por (-5)</span>
+<span class="scratch-control">            esperar (0.02) segundos</span>
+<span class="scratch-control">        fin</span>
+<span class="scratch-control">    fin</span>
+<span class="scratch-control">fin</span>
+    </pre>
+    </div>
+
+    <div class="step">
+      <h3>Limitar Movimiento Lateral del Jugador</h3>
+      <p>Evita que el jugador salga de la pantalla limitando la posición horizontal a un rango de -240 a 240.</p>
+      <pre class="scratch-code">
+<span class="scratch-eventos">al presionar bandera verde</span>
+<span class="scratch-control">por siempre</span>
+<span class="scratch-control">    si &lt;tecla [flecha derecha ] presionada?&gt; entonces</span>
+<span class="scratch-control">        si &lt;(posición x) &lt; (240)&gt; entonces</span>
+<span class="scratch-movimiento">            cambiar x por (5)</span>
+<span class="scratch-control">        fin</span>
+<span class="scratch-control">    fin</span>
+<span class="scratch-control">    si &lt;tecla [flecha izquierda ] presionada?&gt; entonces</span>
+<span class="scratch-control">        si &lt;(posición x) &gt; (-240)&gt; entonces</span>
+<span class="scratch-movimiento">            cambiar x por (-5)</span>
+<span class="scratch-control">        fin</span>
+<span class="scratch-control">    fin</span>
+<span class="scratch-control">fin</span>
+    </pre>
+    </div>
+
+    <div class="step">
+      <h3>Botón “Reiniciar”</h3>
+      <p>Crea un sprite botón con texto “Reiniciar” para reiniciar el juego sin recargar el proyecto.</p>
+      <p><strong>En el sprite botón:</strong></p>
+      <pre class="scratch-code">
+<span class="scratch-eventos">cuando este sprite clicado</span>
+<span class="scratch-control">enviar [Reiniciar Juego ]</span>
+    </pre>
+
+      <p><strong>En el sprite jugador (o un controlador):</strong></p>
+      <pre class="scratch-code">
+<span class="scratch-eventos">cuando reciba [Reiniciar Juego ]</span>
+<span class="scratch-variables">poner [Vidas ] a (3)</span>
+<span class="scratch-variables">poner [Puntuación ] a (0)</span>
+<span class="scratch-variables">poner [Nivel ] a (1)</span>
+<span class="scratch-control">cambiar fondo a [Menú Principal ]</span>
+<span class="scratch-control">enviar [Iniciar Juego ]</span>
+    </pre>
+    </div>
+
+    <div class="step">
+      <h3>Mostrar Variables Siempre Visibles</h3>
+      <p>Asegúrate de que las variables <em>Vidas</em>, <em>Puntuación</em> y <em>Nivel</em> estén visibles en pantalla
+        para informar al jugador.</p>
+    </div>
+
+    <div class="step">
+      <h3>Sonidos</h3>
+      <p>Verifica que los sonidos de recolección de monedas y daño al jugador suenen correctamente. Agrega un sonido
+        para “Game Over”.</p>
+    </div>
+
+    <div class="step">
+      <h3>Transición Sencilla entre Niveles</h3>
+      <p>Agrega un mensaje visual breve cuando el nivel cambia (por ejemplo, “Nivel 2” aparece 2 segundos antes de
+        iniciar).</p>
+      <pre class="scratch-code">
+<span class="scratch-eventos">cuando reciba [Iniciar Nivel 2 ]</span>
+<span class="scratch-control">decir [Nivel 2] por (2) segundos</span>
+<span class="scratch-control">cambiar fondo a [Cueva ]</span>
+<span class="scratch-control">reiniciar cronometro</span>
+    </pre>
+    </div>
+
+  </section>
+
+  <section>
+    <h2>¡Final: Probar y realiza tus modificaciones!</h2>
+    <ul>
+      <li>Probar exhaustivamente todos los elementos.</li>
+     
+    </ul>
+  </section>
+ <a
+      href="index.html"
+      rel="noopener noreferrer"
+      style="
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #4caf50;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-family: Arial, sans-serif;
+        transition: background-color 0.3s ease;
+      "
+    >
+      Volver a la página principal
+    </a>
+</body>
+
+</html>

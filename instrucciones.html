@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía: Cómo Crear un Videojuego en Scratch</title>
+    <style>
+      :root {
+        --primary-color: #3498db;
+        --secondary-color: #2c3e50;
+        --bg-color: #f0f4f8;
+        --card-bg: #ffffff;
+        --accent: #16a085;
+        --danger: #e74c3c;
+        --warning: #f39c12;
+        --text-color: #333;
+        --font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        font-family: var(--font-family);
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 20px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--secondary-color);
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .section {
+        background-color: var(--card-bg);
+        border-left: 6px solid var(--primary-color);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .section h2 {
+        margin-top: 0;
+        color: var(--primary-color);
+      }
+
+      .section h3 {
+        margin-top: 20px;
+        color: var(--accent);
+      }
+
+      ul,
+      ol {
+        padding-left: 20px;
+        margin-top: 10px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      code {
+        background: #eef1f5;
+        padding: 3px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+
+      blockquote {
+        background: #ecf9ff;
+        border-left: 4px solid var(--primary-color);
+        padding: 10px 15px;
+        margin: 10px 0;
+        font-style: italic;
+        color: #444;
+      }
+
+      .tip {
+        background: #fffbe6;
+        border-left: 4px solid var(--warning);
+        padding: 10px 15px;
+        margin-top: 10px;
+        border-radius: 4px;
+        font-style: italic;
+      }
+
+      .save {
+        background: #e8f6f3;
+        border-left: 4px solid var(--accent);
+        padding: 10px 15px;
+        margin-top: 10px;
+        border-radius: 4px;
+        font-style: italic;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🕹️ Guía Paso a Paso: Crear un Videojuego en Scratch</h1>
+
+    <div class="section">
+      <h2>1. 📌 Planificación del Juego (Antes de abrir Scratch)</h2>
+      <ul>
+        <li>
+          <strong>Tipo de juego:</strong> aventura, laberinto, carreras,
+          plataformas, etc.
+        </li>
+        <li><strong>Objetivo:</strong> ¿Qué debe lograr el jugador?</li>
+        <li>
+          <strong>Niveles o escenarios:</strong> decide cuántos tendrá tu juego.
+        </li>
+        <li><strong>Esquema escrito:</strong> anota tu idea y objetivos.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. 🎨 Creación de Escenarios (Fondos)</h2>
+      <ol>
+        <li>Ir a la sección <strong>Escenario</strong>.</li>
+        <li>
+          Agregar al menos 4 fondos:
+          <ul>
+            <li>Inicio</li>
+            <li>Nivel 1</li>
+            <li>Nivel 2</li>
+            <li>Final</li>
+          </ul>
+        </li>
+        <li>
+          Nombrarlos claramente: <code>Inicio</code>, <code>Nivel1</code>, etc.
+        </li>
+      </ol>
+      <p><strong>En el fondo de Inicio debe haber:</strong></p>
+      <ul>
+        <li>Título del juego</li>
+        <li>Botón de “Iniciar juego”</li>
+        <li>
+          Instrucciones básicas:
+          <blockquote>
+            Por Ejemplo “Usa las flechas para moverte. ¡Recoge 10 manzanas y
+            evita a los enemigos!”
+          </blockquote>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. 🧍‍♂️ Agregar Personajes (Sprites)</h2>
+      <ul>
+        <li>
+          Elige o crea sprites para:
+          <ul>
+            <li>👤 Jugador</li>
+            <li>👾 Enemigos</li>
+            <li>🍎 Objetos recolectables</li>
+            <li>🌳 Decoración (opcional)</li>
+          </ul>
+        </li>
+        <li>Ajusta el tamaño y la posición inicial.</li>
+        <li>Oculta los sprites que no deben mostrarse desde el inicio.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>4. 🧮 Crear Variables</h2>
+      <p>Ir a <strong>“Variables” > “Crear una variable”</strong> y crear:</p>
+      <ul>
+        <li><code>Puntos</code>: cuenta los objetos recolectados.</li>
+        <li><code>Vidas</code>: errores permitidos.</li>
+        <li><code>Nivel</code>: cambio de escenarios.</li>
+        <li>Opcionales: <code>Tiempo</code>, <code>Velocidad</code>, etc.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>5. 🧠 Orden Lógico para Programar los Personajes</h2>
+
+      <h3>1️⃣ Botón de Inicio</h3>
+      <ul>
+        <li>Mostrar al inicio.</li>
+        <li>
+          Al hacer clic:
+          <ul>
+            <li>Ocultar el botón e instrucciones.</li>
+            <li>Mostrar personajes principales.</li>
+            <li>Cambiar al fondo del primer nivel.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>2️⃣ Jugador</h3>
+      <ul>
+        <li>Movimiento con teclas.</li>
+        <li>Colisiones con enemigos, objetos o zonas clave.</li>
+        <li>Cambios de nivel al llegar a una posición.</li>
+      </ul>
+      <div class="tip">
+        🧪 Consejo: prueba y ajusta bien el movimiento del jugador antes de
+        seguir.
+      </div>
+
+      <h3>3️⃣ Objetos Recolectables</h3>
+      <ul>
+        <li>Qué sucede al tocarlos (puntos, desaparecer, sonido).</li>
+        <li>Mostrar en niveles específicos.</li>
+      </ul>
+
+      <h3>4️⃣ Enemigos</h3>
+      <ul>
+        <li>Movimiento (bucle, horizontal, etc.).</li>
+        <li>Al tocarlos: quitar vidas.</li>
+        <li>Mostrar según el nivel.</li>
+      </ul>
+
+      <h3>5️⃣ Instrucciones / Mensajes</h3>
+      <ul>
+        <li>Mostrar en el inicio.</li>
+        <li>Ocultar al comenzar el juego.</li>
+        <li>(Opcional) Mostrar mensajes entre niveles.</li>
+      </ul>
+
+      <h3>6️⃣ Cambios de Fondo</h3>
+      <ul>
+        <li>Control con variable <code>Nivel</code>.</li>
+        <li>
+          Cambiar fondo al:
+          <ul>
+            <li>Alcanzar un puntaje.</li>
+            <li>Llegar a una posición.</li>
+            <li>Perder todas las vidas.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. 🔊 Agregar Sonidos</h2>
+      <ul>
+        <li>Usa la pestaña <strong>“Sonidos”</strong>.</li>
+        <li>Agrega sonidos a botones, objetos, enemigos, niveles, etc.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>7. 🧪 Probar y Corregir (Depuración)</h2>
+      <ul>
+        <li>Haz clic en la bandera verde y juega varias veces.</li>
+        <li>
+          Revisa si:
+          <ul>
+            <li>Los personajes se mueven correctamente.</li>
+            <li>Los puntos y vidas se cuentan bien.</li>
+            <li>Los escenarios cambian como deben.</li>
+            <li>Los objetos aparecen/desaparecen según el nivel.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>8. 💾 Guardar Progreso</h2>
+      <div class="save">
+        ✅ Recuerda guardar tu proyecto cada 10 minutos o menos para no perder
+        tu trabajo.
+      </div>
+    </div>
+    <a
+      href="index.html"
+      rel="noopener noreferrer"
+      style="
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #4caf50;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-family: Arial, sans-serif;
+        transition: background-color 0.3s ease;
+      "
+    >
+      Volver a la página principal
+    </a>
+  </body>
+</html>
